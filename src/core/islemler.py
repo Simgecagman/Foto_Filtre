@@ -127,3 +127,18 @@ def damga(d: np.ndarray, metin: str = "© Simge") -> np.ndarray:
 
     # 3) iki katmanı üst üste bindir
     return np.array(Image.alpha_composite(im, katman).convert("RGB"))
+
+
+# ====================================================================
+# GEOMETRİK İŞLEMLER (değer değil, piksellerin YERİ değişir)
+# ====================================================================
+def dondur(d: np.ndarray) -> np.ndarray:
+    """90° saat yönünde döndür. np.rot90 varsayılan olarak sola döndürür;
+    k=-1 ile sağa döndürürüz. .copy() diziyi bitişik yapar (Pillow için)."""
+    return np.rot90(d, k=-1).copy()
+
+
+def aynala(d: np.ndarray) -> np.ndarray:
+    """Yatay aynalama (sağ-sol ters çevir). Piksel değerleri değişmez,
+    sadece her satır ters çevrilir."""
+    return np.fliplr(d).copy()
